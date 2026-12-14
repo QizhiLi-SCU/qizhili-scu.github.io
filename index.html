@@ -1,42 +1,611 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NXGWTXW4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Qizhi Li | Personal Homepage</title>
+  <title>Qizhi Li (李齐治) | Sichuan University</title>
+  <meta name="description" content="Qizhi Li, Ph.D. candidate at Sichuan University. Efficient cross-domain learning for text, latent reasoning, memory, and communication between language models.">
+  <meta name="color-scheme" content="light dark">
   <style>
-    body {
-      max-width: 800px;
-      margin: 60px auto;
-      padding: 0 24px;
-      font-family: Arial, sans-serif;
-      line-height: 1.8;
-      color: #333;
+    :root {
+      --paper: #fff;
+      --ink: #253241;
+      --heading: #142f4a;
+      --accent: #165786;
+      --muted: #556779;
+      --line: #dbe3ea;
+      --warm: #994724;
+      --rule: #c07852;
+      --serif: Georgia, "Times New Roman", "Noto Serif", serif;
     }
-    h1, h2 { color: #24486c; }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #111a23;
+        --ink: #e0e8f0;
+        --heading: #f3f7fc;
+        --accent: #9acff5;
+        --muted: #acbac9;
+        --line: #324253;
+        --warm: #ffc29d;
+        --rule: #df946d;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1.025rem/1.7 "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+    a { color: var(--accent); text-decoration: none; text-underline-offset: .2em; }
+    a:hover, a:focus-visible { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .wrap { width: min(62rem, 90%); margin-inline: auto; }
+    .masthead { border-bottom: 1px solid var(--line); }
+    .masthead .wrap, nav, .identity { display: flex; align-items: center; }
+    .masthead .wrap { justify-content: space-between; gap: 1rem; }
+    .identity {
+      gap: .9rem;
+      color: var(--heading);
+      font: bold 1.78rem/1.2 var(--serif);
+      letter-spacing: -.025em;
+      white-space: nowrap;
+    }
+    .identity:hover { text-decoration: none; }
+    .identity span {
+      font: 1.14rem/1.2 "Songti SC", SimSun, "Noto Serif CJK SC", serif;
+      color: var(--muted);
+      letter-spacing: .08em;
+    }
+    nav { gap: clamp(1.2rem, 3.25vw, 2.4rem); }
+    nav a {
+      font-size: .98rem;
+      padding-block: 1.52rem 1.36rem;
+      border-bottom: 2px solid transparent;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    nav a:hover { color: var(--accent); text-decoration: none; }
+    nav a[aria-current="page"] { color: var(--accent); border-color: currentColor; font-weight: 600; }
+    .layout {
+      display: grid;
+      grid-template-columns: 13.25rem minmax(0, 1fr);
+      gap: clamp(2.75rem, 6vw, 5rem);
+      align-items: start;
+      padding-block: 3rem 3.75rem;
+    }
+    .profile { font-size: .96rem; line-height: 1.6; }
+    .portrait {
+      width: 11.75rem;
+      aspect-ratio: 1;
+      overflow: hidden;
+      border-radius: 50%;
+      margin: .25rem 0 1.3rem;
+      background: #e9f0f5;
+    }
+    .portrait > * { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .portrait img { object-position: 50% 38%; }
+    .role { font-size: 1.095rem; font-weight: 600; color: var(--heading); }
+    .location { color: var(--muted); }
+    .contact {
+      display: grid;
+      gap: .65rem;
+      list-style: none;
+      padding: 1.15rem 0 0;
+      margin: 1.1rem 0 0;
+      border-top: 1px solid var(--line);
+      font-size: .95rem;
+    }
+    .contact a { display: inline-flex; gap: .7rem; align-items: center; vertical-align: top; }
+    .contact svg { width: 1.1rem; height: 1.1rem; flex: none; }
+    main { min-width: 0; }
+    h1, h2 {
+      font-family: var(--serif);
+      line-height: 1.25;
+      letter-spacing: -.02em;
+      color: var(--heading);
+      margin: 0 0 .66rem;
+    }
+    h1 { font-size: 2.14rem; }
+    h2 { font-size: 1.56rem; }
+    p { margin: 0; }
+    p + p { margin-top: .67rem; }
+    .block { margin-top: 1.85rem; }
+    .availability {
+      color: var(--warm);
+      padding-left: .85rem;
+      border-left: 2px solid var(--rule);
+      margin-top: 1rem;
+      font-weight: 500;
+    }
+    strong { font-weight: 600; color: var(--heading); }
+    main a { text-decoration: underline; text-decoration-thickness: 1px; }
+    main a:hover { text-decoration-thickness: 2px; }
+    .news { list-style: none; padding: 0; margin: 0; }
+    .news li { display: grid; grid-template-columns: 5.7rem 1fr; gap: .8rem; }
+    .news li + li { margin-top: .5rem; }
+    time { font-size: .92rem; line-height: 1.9; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .papers { padding-left: 1.4rem; margin: 1.6rem 0 0; }
+    .papers li { padding-left: .35rem; }
+    .papers li + li { border-top: 1px solid var(--line); margin-top: 1.6rem; padding-top: 1.6rem; }
+    .papers li::marker { color: var(--muted); }
+    .papers h2 { font: 600 1.1rem/1.55 "Segoe UI", sans-serif; margin-block: .35rem; }
+    .papers h2 a { text-decoration: none; }
+    .papers h2 a:hover { text-decoration: underline; }
+    .venue { color: var(--muted); }
+    .venue a { margin-left: .55rem; }
+    .note { margin-top: .65rem; }
+    footer { padding: 1.05rem 0 1.65rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .87rem; }
+    @media (max-width: 49rem) {
+      .wrap { width: min(90%, 39rem); }
+      .masthead .wrap { flex-direction: column; gap: .55rem; padding-top: 1.35rem; }
+      .identity { font-size: 1.65rem; }
+      nav { gap: clamp(.95rem, 4.1vw, 1.85rem); }
+      nav a { font-size: .94rem; padding-block: .65rem .75rem; }
+      .layout { grid-template-columns: 1fr; padding-block: 1.7rem 2.6rem; gap: 1.7rem; }
+      .profile {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 1.1rem 1.45rem;
+        align-items: center;
+        padding-bottom: 1.2rem;
+        border-bottom: 1px solid var(--line);
+      }
+      .portrait { width: clamp(5.6rem, 23vw, 7rem); margin: 0; }
+      .contact { grid-column: 1 / -1; padding: 0; border: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .72rem 1.35rem; }
+      .contact a { gap: .4rem; font-size: .92rem; }
+      .contact .email { font-size: 0; }
+      .contact .email::after { content: "Email"; font-size: .92rem; }
+      h1 { font-size: 1.85rem; }
+      h2 { font-size: 1.45rem; }
+      .block { margin-top: 1.65rem; }
+    }
+    @media (max-width: 30rem) {
+      .wrap { width: 90%; }
+      nav { width: 100%; justify-content: space-between; gap: .4rem; }
+      nav a { font-size: clamp(.875rem, 3.65vw, .95rem); }
+      .contact { display: grid; grid-template-columns: auto auto; gap: .62rem .85rem; }
+      .contact .email { font-size: .92rem; }
+      .contact .email::after { content: none; }
+      .news li { grid-template-columns: 1fr; gap: 0; }
+      .news li + li { margin-top: .9rem; }
+    }
+    @media (max-width: 23rem) {
+      .contact .email { font-size: 0; }
+      .contact .email::after { content: "Email"; }
+      .profile { column-gap: 1rem; }
+      nav a { white-space: normal; text-align: center; }
+    }
+    @media print {
+      :root { color-scheme: light; }
+      body { color: #111; background: white; font-size: 11pt; }
+      .wrap { width: 100%; }
+      nav, footer { display: none; }
+      .layout { display: block; padding: 1rem 0; }
+      .profile { display: none; }
+      .papers li, .block { break-inside: avoid; }
+      a, h1, h2, strong, .identity, .availability, .venue, time { color: #111; }
+    }
   </style>
 </head>
 <body>
-  <h1>Qizhi Li</h1>
-  <p>Ph.D. Candidate · Sichuan University</p>
+  <!-- 菜单的三个地址分别是 #about、#publications 和 #personal。 -->
+  <header class="masthead">
+    <div class="wrap">
+      <a class="identity" href="#about">Qizhi Li <span lang="zh-CN">李齐治</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#about" aria-current="page">About Me</a>
+        <a href="#publications">Selected Publications</a>
+        <a href="#personal">Personal</a>
+      </nav>
+    </div>
+  </header>
 
-  <h2>About Me</h2>
-  <p>
-    My research focuses on efficient cross-domain learning
-    for natural language processing.
-  </p>
+  <div class="wrap layout">
+    <aside class="profile" aria-label="Profile and contact information">
+      <!-- 照片：在本文件旁放一张名为 photo.jpg 的照片，页面会自动用它替换 QL。 -->
+      <div class="portrait" id="portrait">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="100" fill="#edf3f7"/>
+          <text x="99" y="106" text-anchor="middle" fill="#193e61"
+                font-family="Georgia, 'Times New Roman', serif" font-size="64" letter-spacing="-4">QL</text>
+          <path fill="#d5e3ed" d="M0 115l19-5 22 10 11-3 28 11 12-4 22 3 16-6 9 1 20-10 14 4 14-8 13 3v89H0Z"/>
+          <path fill="#b2cada" d="M0 122l20-2 24 8 15 11 12-2 17 4 10-1 31 12 13-1 58-5v54H0Z"/>
+          <path fill="#85a9c1" d="M0 170l18-7 17-2 15-6 21 1 30-9 12-6 24 1 19-10 17-3 27-11v82H0Z"/>
+          <path fill="#527da0" d="M0 148l17-4 13 6 23 14 18 3 29 11 22 1 27-6 18 5 33-9v31H0Z"/>
+          <path fill="#355c7a" d="M0 194l20-5 32 2 17-8 26-2 25-9 20-5 19-8 13 1 28-11v51H0Z"/>
+        </svg>
+      </div>
+      <div>
+        <p class="role">Ph.D. Candidate</p>
+        <div>Sichuan University</div>
+        <div class="location">Chengdu, China</div>
+      </div>
+      <!-- 联系方式：准备好可公开的简历后，把最后一个链接的 href 换成 ./cv.pdf，文字改为 CV (PDF)。 -->
+      <ul class="contact">
+        <li>
+          <a class="email" href="mailto:qizhili.gm@gmail.com" aria-label="Email qizhili.gm@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/>
+            </svg>qizhili.gm@gmail.com
+          </a>
+        </li>
+        <li>
+          <a href="https://scholar.google.com/citations?user=ZYgC-cwAAAAJ&amp;hl=en">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+              <path d="M1 9 12 3.5 23 9 12 14.5Z M5.5 11.5v5.4q6.5 5.2 13 0v-5.4 M22 9v8"/>
+            </svg>Google Scholar
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/QizhiLi-SCU">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .7A11.5 11.5 0 0 0 8.37 23.11c.58.11.79-.25.79-.55l-.02-2.14c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.18 1.77 1.18 1.03 1.76 2.69 1.25 3.35.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.25.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.16 1.18a10.96 10.96 0 0 1 5.75 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05a4.48 4.48 0 0 1 1.18 3.09c0 4.42-2.69 5.4-5.26 5.68.42.36.78 1.06.78 2.14l-.01 3.15c0 .31.21.67.79.55A11.5 11.5 0 0 0 12 .7Z"/>
+            </svg>GitHub
+          </a>
+        </li>
+        <li>
+          <a href="mailto:qizhili.gm@gmail.com?subject=Request%20for%20your%20CV">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true">
+              <path d="M5 2h9l5 5v15H5z M14 2v6h5 M8.5 12h7 M8.5 16h7"/>
+            </svg>Request CV
+          </a>
+        </li>
+      </ul>
+    </aside>
 
-  <h2>Research Interests</h2>
-  <p>
-    Efficient NLP, domain generalization, and adaptation.
-    I am also interested in latent-space reasoning,
-    inter-model communication, and latent memory.
-  </p>
+    <main>
+      <!-- 首页：修改个人简介、求职时间与研究介绍。 -->
+      <section id="about" aria-labelledby="about-title">
+        <h1 id="about-title">About Me</h1>
+        <p>
+          I know my first name might be a bit tricky to pronounce if you don't speak Chinese, so feel free to call me Z. Much easier, hah?
+        </p>
+        <p>
+          This photo was taken around 2023. Quite old, I know, since I'm not really a photo person.
+          But that's okay — my friends say I still look exactly the same as I did at 16 (even though I'm almost 30 XD).
+        </p>
+        <p>
+          I’m a Ph.D. candidate in Electronic and Information Engineering at Sichuan University (SCU) (2023 - present).
+          Before that, I earned both my bachelor’s and master’s degrees at Xihua University (XHU) (2015 - 2023).
+        </p>
+        <p>
+          I'm particularly grateful to
+          <a href="https://wangxu.site" target="_blank" rel="noopener noreferrer">Assoc. Prof. Xu Wang</a>
+          for his guidance during my doctoral studies.
+          He taught me how to articulate research motivations clearly and concisely,
+          and how to design comprehensive and convincing experiments.
+        </p>
+        <p>
+          I know XHU is not a particularly "prestigious" university, but still, it will always have a special place in my heart.
+          I'm truly grateful to have met three wonderful mentors there who have played an important role in my life:
+          <ul>
+            <li>
+              my Department Chair,
+              <a href="https://teacher.xhu.edu.cn/jsj/lb/list.psp" target="_blank" rel="noopener noreferrer">Assoc. Prof. Bing Li</a>;
+            </li>
+            <li>
+              my master's supervisor,
+              <a href="https://teacher.xhu.edu.cn//jsj/lxy/list.psp" target="_blank" rel="noopener noreferrer">Prof. Xianyong Li</a>;
+            </li>
+            <li>
+              and my master's lab head,
+              <a href="https://teacher.xhu.edu.cn/jsj/dyj/list.psp" target="_blank" rel="noopener noreferrer">Prof. Yajun Du</a>.
+            </li>
+          </ul>
+        </p>
 
-  <h2>Selected Publications</h2>
-  <p>Publication details will be added here.</p>
+        <p class="availability">I’m looking for a postdoctoral position starting in July or August 2027.</p>
 
-  <h2>Beyond Research</h2>
-  <p>More about my interests outside research coming soon.</p>
+        <section class="block" id="research">
+          <h2>Research Focus</h2>
+            <h3>My doctoral research</h3>
+            <p>
+              During my Ph.D., I've focused on <strong>efficient cross-domain learning for natural language</strong>.
+              In particular, I’ve been exploring three questions.
+            </p>
+            <ul>
+              <li>How can we <em>efficiently learn</em> features that are both domain-invariant and discriminative?</li>
+              <li>How to <em>leverage semantic information</em> to achieve optimization-free domain adaptation?</li>
+              <li>
+                Can we <em>prune a dataset without additional training</em>
+                while retaining samples that provide strong clues about
+                their class but few clues about their domain?
+              </li>
+            </ul>
+            <h3>My master's research</h3>
+            <p>
+              During my master's, I focused on <strong>knowledge-guided implicit sentiment analysis</strong>.
+              Back then, I was particularly curious about two questions.
+            </p>
+            <ul>
+              <li>Can <em>sentiment be contagious</em>, even among words?</li>
+              <li>How can we incorporate <em>unstructured knowledge</em> into implicit sentiment analysis?</li>
+            </ul>
+        </section>
+
+        <section class="block" id="interests">
+          <h2>Research Tastes</h2>
+          <p>
+            I'm interested in natural language ever since I stepped into AI. If possible, I'd like to pursue a second Ph.D. in linguistics.
+          </p>
+          <p>
+            Basically, LLMs are all the rage these days. But I have a feeling that current LLMs are approaching the limits of the current paradigm.
+            We absolutely can scale up the training corpus, model size, training steps. But that still limits LLMs in the initial stage.
+          </p>
+          <p>
+            Currently, I'm really drawn to latent space reasoning. Like latent space CoT, latent space communication, latent space memory, or latent space foundation models.
+            From my perspective, we don't need to align LLMs' language to humans' language. What if we could design a language of their own, and translate it into human languages.
+          </p>
+          <p>
+            But how to achieve this goal? Unfortunately, not a clue right now. I guess I need to read more papers, or even more science fiction, to figure this out.
+          </p>
+          <p>
+            Hopefully, we can figure it out together!
+          </p>
+        </section>
+
+        <!-- 动态：按时间倒序排列，可复制一行 li 新增消息。 -->
+        <section class="block" id="news">
+          <h2>News</h2>
+          <ul class="news">
+            <li><time datetime="2026-12">Dec 2026</time><span>Our paper on <a href="#fdg">fuzzy domain generalization</a> appeared in <em>Pattern Recognition</em>.</span></li>
+            <li><time datetime="2026-03">Mar 2026</time><span>Our <a href="#genpromptcl">GenPromptCL paper</a> appeared in the <em>AAAI 2026</em> proceedings (oral presentation).</span></li>
+          </ul>
+        </section>
+      </section>
+
+      <!-- 论文：依次为作者、标题、出处、年份、个人评述。复制一个 li 即可增加论文。 -->
+      <section id="publications" aria-labelledby="pub-title">
+        <h1 id="pub-title">Selected Publications</h1>
+        <ol class="papers">
+          <li id="fdg">
+            <p><strong>Qizhi Li</strong>, Baiyang Chen, Yingke Chen, Zhong Yuan, Dezhong Peng, Qilin Li, and Xu Wang</p>
+            <h2><a href="https://doi.org/10.1016/j.patcog.2026.114327">Text Domain Generalization via Domain Fuzzification and Fuzzy Relation-Aware Contrastive Learning</a></h2>
+            <p class="venue"><em>Pattern Recognition</em>, 2026. <a href="https://github.com/QizhiLi-SCU/FDG" aria-label="FDG source code">Code</a></p>
+            <p class="note">
+              Yet another conventional domain generalization work. But compared to the one below, I do like this one better, though.
+            </p>
+            <p class="note">
+              The basic idea of many approaches, like adversarial training or <a href="#genpromptcl">GenPromptCL</a>,
+              to learn domain-invariant features is to confuse the backbone about domain information.
+            </p>
+            <p class="note">
+              So, how do we efficiently explicitly model domain uncertainty? Fortunately, our lab has a fuzzy team.
+              Therefore, we adopt fuzzy neural networks to fuzzify the domain boundaries.
+            </p>
+          </li>
+          <li id="genpromptcl">
+            <p><strong>Qizhi Li</strong>, Xuyang Wang, Yingke Chen, Ming Yan, Dezhong Peng, Xi Peng, and Xu Wang</p>
+            <h2><a href="https://doi.org/10.1609/aaai.v40i37.40436">Learning Beyond Domains: Misleading Prompts and Pseudo-Label Contrast for Text Domain Generalization</a></h2>
+            <p class="venue"><em>AAAI Conference on Artificial Intelligence</em>, 2026 (Oral). <a href="https://github.com/QizhiLi-SCU/GenPromptCL" aria-label="GenPromptCL source code">Code</a></p>
+            <p class="note">
+              Honestly, I'm not particularly fond of this paper. It basically falls into the conventional domain generalization paradigm - using some seemingly fancy algorithms to learn both domain-invariant and discriminative features.
+            </p>
+            <p class="note">
+              Well, it got accepted anyway. In this work, from my perspective, the most interesting idea is that we designed a domain-misleading strategy
+              to deliberately mislead the model into learning the domain-invariant features.
+            </p>
+          </li>
+          <li id="bdisa">
+            <p>Xianyong Li, <strong>Qizhi Li</strong></p>
+            <h2><a href="https://ieeexplore.ieee.org/document/10074678">Using BERT and Word Definitions for Implicit Sentiment Analysis</a></h2>
+            <p class="venue"><em>IEEE International Conference on High Performance Computing and Communications</em>, 2022 (Oral).</p>
+            <p class="note">
+              This is my favorite paper from my master's years. The method seems pretty trivial these days.
+              But back in 2021 (this paper was finished in early 2021), most of the knowledge-enhanced NLP work I came across focused on structured knowledge,
+              like knowledge graphs or whatever. Few studies explored in encoding unstructured knowledge.
+            </p>
+            <p class="note">
+              At that time, no GPT at all (GPT-3 wasn't really an option for us). A junior labmate and I spent about three months annotating the word definitions,
+              and we design a simple additive fusion strategy to fuse these to distinct representations.
+              My favorite part was the idea that representations from different spaces shouldn't simply be added together,
+              like we cannot add a string "1" and a float 1.0 directly, so I mapped these two representations into the same latent space through
+              two learnable matrices.
+            </p>
+            <p class="note">
+              But still, this paper has quite a few issues due to my limited knowledge back then. First, addition is probably the worst choice
+              in knowledge fusion. If one component dominates, other parts become negligible. Like one part approaches to positive infinity, unless
+              the rest parts approach to negative infinite, otherwise the result is always positive. Second, why I used BERT to encode the input
+              sequence while used Word2Vec to encode word definitions? No ideas, I can't even remember. And to make matters worse,
+              we didn't even run ablation studies to justify these choices.
+            </p>
+          </li>
+          <li id="forecasting">
+            <p><strong>Qizhi Li</strong>, Xianyong Li, Yujia Song, Maolin Zhang, Longqi Chen, Gang Wang, Yajun Du</p>
+            <h2><a href="https://ieeexplore.ieee.org/document/10074780">Evaluating BERT on cloud-edge time series forecasting and sentiment analysis via prompt learning</a></h2>
+            <p class="venue"><em>IEEE International Conference on High Performance Computing and Communications</em>, 2022 (Oral).</p>
+            <p class="note">
+              Back then, experimental-driven papers were quite popular, like
+              <a href="https://aclanthology.org/2020.emnlp-main.557/" target="_blank" rel="noopener noreferrer">Birds have four legs?! NumerSense: Probing Numerical Commonsense Knowledge of Pre-Trained Language Models</a>.
+              Meanwhile, prompt learning was all the rage. So I wondered whether we could explore the limits of BERT using prompt learning
+              in time series forecasting and sentiment analysis.
+            </p>
+            <p class="note">
+              A big thanks to all my labmates who co-authored this paper for helping me carry out these experiments!
+            </p>
+          </li>
+          <li id="ISWR">
+            <p><strong>Qizhi Li</strong>, Xianyong Li, Yajun Du, Xiaoliang Chen</p>
+            <h2><a href="https://link.springer.com/chapter/10.1007/978-3-030-88483-3_19">ISWR: An Implicit Sentiment Words Recognition Model Based on Sentiment Propagation</a></h2>
+            <p class="venue"><em>Natural Language Processing and Chinese Computing</em>, 2021 (Oral).</p>
+            <p class="note">
+              My very first paper! Back then, I was interested in sentiment analysis of Internet slang, and I noticed an interesting phenomenon —
+              some seemingly neutral words can carry sentiment in specific contexts. So I wondered: could we automatically identify these words?
+            </p>
+            <p class="note">
+              I knew pretty much nothing about deep learning back then, so I turned to network propagation methods instead.
+              That's how I came up with this method, which combines PolarityRank and the SIS epidemic model to characterize
+              the sentiment propagation within sentences.
+            </p>
+            <p class="note">
+              We came across quite a few interesting findings during our experiments. For instance, "蔡徐坤" was strongly associated with negative sentiment
+              in our data, which was pretty much in line with the Internet culture at the time (just to be clear, I'm a huge fan of his).
+            </p>
+            <p class="note">
+              However, this paper still has quite a few limitations, which is why I eventually decided not to include it in my master's thesis.
+              The biggest problem is that for PolarityRank or SIS, the subject must be an active agent capable of spreading something.
+              Like virus, they have subjectivity to infect creatures. But as for words, they are objective,
+              which means we used a subjective algorithm to characterize an objective object.
+            </p>
+            <p class="note">
+              Perhaps I was trying to fit an interesting phenomenon into a mathematical framework I happened to know at the time.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Personal：暂用一句简短介绍，可直接替换。 -->
+      <section id="personal" aria-labelledby="personal-title">
+        <h1 id="personal-title">Personal</h1>
+        <p>
+          I'm an idealist. Rather than following the latest research trends, I'd prefer to explore questions that I'm genuinely interested in.
+          The good news is that I can get completely absorbed in something I truly care about. The bad news is that my publication list isn't as long as I'd like it to be.
+          It's the classic dilemma of the moon and sixpence, and for better or worse, I keep choosing the moon.
+        </p>
+        <p>
+          I don't like trying to come up with new ideas in the lab. Somehow, I think the roof will limit the altitude of my thoughts.
+          I run experiments, and read papers in the lab, but most of my ideas come to me when I'm out walking, going for a ride,
+          taking a shower, watching sci-fi movies, reading science fiction, or whatever else outside the lab.
+          I believe innovation should be rooted in real-world problems. So perhaps we need to experience life before we can create something meaningful.
+        </p>
+        <p>
+          I've always been fascinated by natural language, partially because of a science fiction novella - <em>Story of Your Life</em>. Not much of a reader?
+          That's okay, here's the movie - <em>Arrival</em>. Basically, it's a story about aliens coming to Earth, and teaching human
+          a brand-new language (represented by circular symbols in the movie). By learning this language, humans begin to perceive time in a nonlinear way.
+          This got me thinking: what if a different language could enable a fundamentally different way of thinking?
+          That's part of what inspires me to explore the possibility of designing a language of LLMs' own.
+        </p>
+        <p>
+          Anyway, here's a little more about me beyond research:
+        </p>
+        <ul>
+          <li>
+            <strong>I'm a homebody.</strong> I don't really like going out, especially on my own. And hey, guess what? loneliness stays with you
+            whole time.
+          </li>
+          <li>
+            <strong>I like listening to music.</strong> Mostly K-pop these days, and K/DA is my favorite. I mean, who doesn't
+            love Akali? But I don't sing in front of other people. If that happens, probably another murder scene.
+          </li>
+          <li>
+            <strong>Movies, absolutely.</strong> Especially sci-fi movies. My all-time favorite is Zack Snyder's <em>Watchmen</em>
+            (the Director's Cut). I've always loved this line from Rorschach — "<em>Never compromise. Not even in the face of Armageddon.</em>"
+            I guess I relate to his stubborn idealism in some ways. If I ever get a tattoo, I'd definitely have these words tattooed on my left arm.
+          </li>
+          <li>
+            <strong>Games, for sure.</strong> As a homebody, gaming is naturally one of my favorite ways to spend my free time.
+            I play League of Legends mostly to stay connected with my friends. But I like CyberPunk 2077 mostly.
+            I might not get to be whoever I wanna be in real life, but I can be the unstoppable V in the Night City and play by my own rules, right?
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <footer class="wrap">© 2026 Qizhi Li</footer>
+
+  <script>
+    // 使用同目录的个人照片。照片缺失时保留原有的姓名缩写。
+    const photo = new Image();
+    photo.alt = 'Qizhi Li';
+    photo.onload = () => document.getElementById('portrait').replaceChildren(photo);
+    photo.src = './photo.jpg';
+
+    // 使用网页片段切换栏目，支持直接分享页面地址和浏览器的前进、后退。
+    // 关闭 JavaScript 时，三个栏目会依次显示，菜单仍然可以跳转。
+    const pages = document.querySelectorAll('main > section');
+    const links = document.querySelectorAll('nav a');
+    function showPage() {
+      const target = document.getElementById(location.hash.slice(1));
+      const active = target?.closest('main > section') || pages[0];
+      for (const page of pages) page.hidden = page !== active;
+      for (const link of links) {
+        if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      }
+      document.title = 'Qizhi Li | ' + active.querySelector('h1').textContent;
+      if (target && target !== active && active.contains(target)) {
+        target.scrollIntoView({block: 'start'});
+      } else {
+        window.scrollTo(0, 0);
+      }
+    }
+    window.addEventListener('hashchange', showPage);
+    showPage();
+  </script>
+  <!-- Personal Homepage Analytics -->
+  <script>
+    (() => {
+      // 1. 记录不同 Tab 的访问情况
+      let lastTab = '';
+
+      function trackTab() {
+        const current = document.querySelector(
+          'main > section:not([hidden])'
+        );
+
+        if (!current || current.id === lastTab) return;
+
+        lastTab = current.id;
+
+        window.gtag?.('event', 'view_' + current.id);
+      }
+
+      // 首次访问和切换 Tab
+      trackTab();
+      window.addEventListener('hashchange', trackTab);
+
+      // 2. 记录链接点击行为
+      document.addEventListener('click', function(e) {
+        const link = e.target.closest('a[href]');
+
+        if (!link) return;
+
+        let eventName = '';
+
+        // Google Scholar
+        if (link.hostname.startsWith('scholar.google.')) {
+          eventName = 'scholar_click';
+        }
+
+        // GitHub 个人主页或论文代码
+        else if (link.hostname === 'github.com') {
+          eventName = link.closest('#publications')
+            ? 'code_click'
+            : 'github_click';
+        }
+
+        // 论文标题或 DOI 链接
+        else if (link.matches('#publications h2 a')
+                 || link.hostname === 'doi.org') {
+          eventName = 'paper_click';
+        }
+
+        // 点击 Request CV
+        else if (link.protocol === 'mailto:'
+                 && /CV/i.test(link.textContent)) {
+          eventName = 'cv_request_click';
+        }
+
+        // 点击邮箱
+        else if (link.protocol === 'mailto:') {
+          eventName = 'email_click';
+        }
+
+        // 发送统计事件
+        if (eventName) {
+          window.gtag?.('event', eventName);
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
